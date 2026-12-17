@@ -1,551 +1,602 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atelier — Curated Cards</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0c0e12;
-      --surface: #13171f;
-      --surface-hover: #181d27;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f3f5f8;
-      --muted: #98a2b3;
-      --accent: #e5b567;
-      --accent-soft: rgba(229, 181, 103, 0.14);
-      --radius: 20px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier - Curated Cards</title>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(229, 181, 103, 0.12), transparent),
-        radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.08), transparent 45%);
-    }
+<style>
+:root {
+  --bg: #0c0e12;
+  --surface: #13171f;
+  --surface-hover: #181d27;
+  --border: rgba(255,255,255,.08);
+  --border-strong: rgba(255,255,255,.16);
+  --text: #f3f5f8;
+  --muted: #98a2b3;
+  --accent: #e5b567;
+  --accent-soft: rgba(229,181,103,.14);
+  --radius: 20px;
+  --ease-out: cubic-bezier(.22,1,.36,1);
+}
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem 6rem;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    header {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 3rem;
-      animation: fadeSlideUp 0.8s var(--ease-out) both;
-    }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(229,181,103,.12), transparent),
+    radial-gradient(circle at 85% 20%, rgba(99,102,241,.08), transparent 45%);
+}
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(229, 181, 103, 0.25);
-      padding: 0.38rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1.1rem;
-    }
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 4rem 1.5rem 6rem;
+}
 
-    h1 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.12;
-      margin-bottom: 1rem;
-    }
+header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  animation: fadeSlideUp .8s var(--ease-out) both;
+}
 
-    .subtitle {
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(229,181,103,.25);
+  padding: .38rem .9rem;
+  border-radius: 999px;
+  margin-bottom: 1.1rem;
+}
 
-    /* Filter Pills */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.55rem;
-      margin-bottom: 2.75rem;
-      animation: fadeSlideUp 0.8s var(--ease-out) 0.1s both;
-    }
+h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2.2rem,5vw,3.4rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
 
-    .filter-btn {
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.55rem 1.15rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.28s var(--ease-out);
-    }
+.subtitle {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
 
-    .filter-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
+/* Filters */
 
-    .filter-btn.active {
-      color: #0c0e12;
-      background: var(--accent);
-      border-color: var(--accent);
-      font-weight: 600;
-      box-shadow: 0 8px 24px rgba(229, 181, 103, 0.22);
-    }
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .55rem;
+  margin-bottom: 2.75rem;
+  animation: fadeSlideUp .8s var(--ease-out) .1s both;
+}
 
-    /* Card Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
+.filter-btn {
+  font-family: inherit;
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: .55rem 1.15rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .28s var(--ease-out);
+}
 
-    .card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.65rem;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(22px);
-      transition:
-        transform 0.45s var(--ease-out),
-        border-color 0.35s var(--ease-out),
-        background-color 0.35s var(--ease-out),
-        box-shadow 0.45s var(--ease-out);
-    }
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
 
-    .card.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-      animation: cardEnter 0.65s var(--ease-out) var(--delay, 0ms) both;
-    }
+.filter-btn.active {
+  color: #0c0e12;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(229,181,103,.22);
+}
 
-    /* Subtle spotlight glow following cursor */
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        420px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
-        rgba(229, 181, 103, 0.11),
-        transparent 60%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
+/* Card Grid */
 
-    .card:hover::before {
-      opacity: 1;
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+  gap: 1.5rem;
+}
 
-    .card:hover {
-      transform: translateY(-6px);
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
-      box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.65);
-    }
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.65rem;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    transform .45s var(--ease-out),
+    border-color .35s var(--ease-out),
+    background-color .35s var(--ease-out),
+    box-shadow .45s var(--ease-out);
+}
 
-    .card.is-hidden {
-      display: none;
-    }
+.card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: cardEnter .65s var(--ease-out) var(--delay,0ms) both;
+}
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x,50%) var(--mouse-y,0%),
+    rgba(229,181,103,.11),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
 
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 0.28rem 0.7rem;
-      border-radius: 999px;
-    }
+.card:hover::before {
+  opacity: 1;
+}
 
-    .meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+.card:hover {
+  transform: translateY(-6px);
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  box-shadow: 0 22px 45px -15px rgba(0,0,0,.65);
+}
 
-    .card h2 {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 1.38rem;
-      font-weight: 500;
-      line-height: 1.28;
-      margin-bottom: 0.65rem;
-      transition: color 0.25s ease;
-    }
+.card.is-hidden {
+  display: none;
+}
 
-    .card:hover h2 {
-      color: #fff;
-    }
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-      margin-bottom: 1.6rem;
-    }
+.badge {
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: .28rem .7rem;
+  border-radius: 999px;
+}
 
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.86rem;
-      font-weight: 500;
-    }
+.meta {
+  font-size: .8rem;
+  color: var(--muted);
+}
 
-    .action-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      color: var(--text);
-      text-decoration: none;
-      transition: color 0.25s ease;
-    }
+.card h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1.28;
+  margin-bottom: .65rem;
+  transition: color .25s ease;
+}
 
-    .action-link svg {
-      width: 16px;
-      height: 16px;
-      transition: transform 0.3s var(--ease-out);
-    }
+.card:hover h2 {
+  color: #fff;
+}
 
-    .card:hover .action-link {
-      color: var(--accent);
-    }
+.card p {
+  color: var(--muted);
+  font-size: .94rem;
+  margin-bottom: 1.6rem;
+}
 
-    .card:hover .action-link svg {
-      transform: translateX(4px);
-    }
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: .86rem;
+  font-weight: 500;
+}
 
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: color .25s ease;
+}
 
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(24px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
+.action-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .3s var(--ease-out);
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-      .card {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+.card:hover .action-link {
+  color: var(--accent);
+}
+
+.card:hover .action-link svg {
+  transform: translateX(4px);
+}
+
+/* Animations */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobile Responsive */
+
+@media(max-width:600px) {
+  .container {
+    padding: 3rem 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.3rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .card {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
 </head>
+
 <body>
-  <main class="container">
-    <header>
-      <span class="eyebrow">Curated Collection</span>
-      <h1>Ideas, systems &amp; craft in motion</h1>
-      <p class="subtitle">
-        A responsive card grid with category filtering, scroll-triggered stagger entrances, and smooth hover motion.
-      </p>
-    </header>
 
-    <nav class="filters" aria-label="Filter cards by category">
-      <button class="filter-btn active" data-filter="all">All (9)</button>
-      <button class="filter-btn" data-filter="design">Design</button>
-      <button class="filter-btn" data-filter="engineering">Engineering</button>
-      <button class="filter-btn" data-filter="product">Product</button>
-    </nav>
+<main class="container">
 
-    <section class="grid" id="cardGrid">
-      <article class="card" data-category="design">
-        <div>
-          <div class="card-top">
-            <span class="badge">Design</span>
-            <span class="meta">01 · Typography</span>
-          </div>
-          <h2>Editorial Hierarchy</h2>
-          <p>Pairing expressive serif display headings with crisp geometric sans body text for effortless reading rhythm.</p>
-        </div>
-        <div class="card-footer">
-          <span>Scale: 1.25×</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
+<header>
+  <span class="eyebrow">Curated Collection</span>
 
-      <article class="card" data-category="engineering">
-        <div>
-          <div class="card-top">
-            <span class="badge">Engineering</span>
-            <span class="meta">02 · Motion</span>
-          </div>
-          <h2>GPU-Composited Transitions</h2>
-          <p>Animate transform and opacity rather than layout properties to keep frame rates locked at 60–120fps.</p>
-        </div>
-        <div class="card-footer">
-          <span>60–120 fps</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
+  <h1>Ideas, systems &amp; craft in motion</h1>
 
-      <article class="card" data-category="product">
-        <div>
-          <div class="card-top">
-            <span class="badge">Product</span>
-            <span class="meta">03 · Discovery</span>
-          </div>
-          <h2>Progressive Disclosure</h2>
-          <p>Surface essential context up front while keeping secondary controls tucked neatly until needed.</p>
-        </div>
-        <div class="card-footer">
-          <span>Low friction</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
+  <p class="subtitle">
+    A responsive card grid with category filtering,
+    scroll-triggered animations, and smooth hover effects.
+  </p>
+</header>
 
-      <article class="card" data-category="design">
-        <div>
-          <div class="card-top">
-            <span class="badge">Design</span>
-            <span class="meta">04 · Color</span>
-          </div>
-          <h2>Warm Dark Surfaces</h2>
-          <p>Charcoal surfaces with subtle warm highlights avoid harsh pure-black contrast and eye strain.</p>
-        </div>
-        <div class="card-footer">
-          <span>WCAG AA+</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
+<nav class="filters" aria-label="Filter cards">
+  <button class="filter-btn active" data-filter="all">All (9)</button>
+  <button class="filter-btn" data-filter="design">Design</button>
+  <button class="filter-btn" data-filter="engineering">Engineering</button>
+  <button class="filter-btn" data-filter="product">Product</button>
+</nav>
 
-      <article class="card" data-category="engineering">
-        <div>
-          <div class="card-top">
-            <span class="badge">Engineering</span>
-            <span class="meta">05 · Layout</span>
-          </div>
-          <h2>Intrinsic Grid Flow</h2>
-          <p>CSS Grid with auto-fill and minmax adapts smoothly from single-column mobile to wide desktop.</p>
-        </div>
-        <div class="card-footer">
-          <span>Zero media queries</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
+<section class="grid" id="cardGrid">
 
-      <article class="card" data-category="product">
-        <div>
-          <div class="card-top">
-            <span class="badge">Product</span>
-            <span class="meta">06 · Filtering</span>
-          </div>
-          <h2>Instant Faceted Views</h2>
-          <p>Let visitors narrow large collections immediately without full page reloads or jarring layout shifts.</p>
-        </div>
-        <div class="card-footer">
-          <span>Instant state</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
+  <article class="card" data-category="design">
+    <div>
+      <div class="card-top">
+        <span class="badge">Design</span>
+        <span class="meta">01 · Typography</span>
+      </div>
+      <h2>Editorial Hierarchy</h2>
+      <p>Pairing expressive serif display headings with crisp geometric sans body text for effortless reading rhythm.</p>
+    </div>
+    <div class="card-footer">
+      <span>Scale: 1.25×</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
 
-      <article class="card" data-category="design">
-        <div>
-          <div class="card-top">
-            <span class="badge">Design</span>
-            <span class="meta">07 · Micro-UX</span>
-          </div>
-          <h2>Tactile Hover Feedback</h2>
-          <p>Gentle elevation, border illumination, and pointer-tracked glow reward exploration without distracting.</p>
-        </div>
-        <div class="card-footer">
-          <span>Cubic-bezier</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
+  <article class="card" data-category="engineering">
+    <div>
+      <div class="card-top">
+        <span class="badge">Engineering</span>
+        <span class="meta">02 · Motion</span>
+      </div>
+      <h2>GPU-Composited Transitions</h2>
+      <p>Animate transform and opacity rather than layout properties to keep frame rates smooth.</p>
+    </div>
+    <div class="card-footer">
+      <span>60–120 fps</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
 
-      <article class="card" data-category="engineering">
-        <div>
-          <div class="card-top">
-            <span class="badge">Engineering</span>
-            <span class="meta">08 · Accessibility</span>
-          </div>
-          <h2>Reduced Motion Support</h2>
-          <p>Respect prefers-reduced-motion so users who prefer static interfaces get immediate clarity.</p>
-        </div>
-        <div class="card-footer">
-          <span>Inclusive UX</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
+  <article class="card" data-category="product">
+    <div>
+      <div class="card-top">
+        <span class="badge">Product</span>
+        <span class="meta">03 · Discovery</span>
+      </div>
+      <h2>Progressive Disclosure</h2>
+      <p>Surface essential context up front while keeping secondary controls tucked neatly until needed.</p>
+    </div>
+    <div class="card-footer">
+      <span>Low friction</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
 
-      <article class="card" data-category="product">
-        <div>
-          <div class="card-top">
-            <span class="badge">Product</span>
-            <span class="meta">09 · Architecture</span>
-          </div>
-          <h2>Modular Card Anatomy</h2>
-          <p>Consistent header tags, concise copy, and clear footer actions keep scanning effortless at scale.</p>
-        </div>
-        <div class="card-footer">
-          <span>Unwanted</span>
-          <a class="action-link" href="#details">
-            Explore
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </a>
-        </div>
-      </article>
-    </section>
-  </main>
+  <article class="card" data-category="design">
+    <div>
+      <div class="card-top">
+        <span class="badge">Design</span>
+        <span class="meta">04 · Color</span>
+      </div>
+      <h2>Warm Dark Surfaces</h2>
+      <p>Charcoal surfaces with subtle warm highlights avoid harsh pure-black contrast and eye strain.</p>
+    </div>
+    <div class="card-footer">
+      <span>WCAG AA+</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
 
-  <script>
-    const cards = Array.from(document.querySelectorAll('.card'));
-    const filterButtons = document.querySelectorAll('.filter-btn');
+  <article class="card" data-category="engineering">
+    <div>
+      <div class="card-top">
+        <span class="badge">Engineering</span>
+        <span class="meta">05 · Layout</span>
+      </div>
+      <h2>Intrinsic Grid Flow</h2>
+      <p>CSS Grid with auto-fill and minmax adapts smoothly from single-column mobile to wide desktop.</p>
+    </div>
+    <div class="card-footer">
+      <span>Responsive layout</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
 
-    // Stagger entrance using IntersectionObserver
-    const observer = new IntersectionObserver(
-      (entries) => {
-        let visibleIndex = 0;
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.style.setProperty('--delay', `${visibleIndex * 70}ms`);
-            entry.target.classList.add('is-visible');
-            visibleIndex++;
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
+  <article class="card" data-category="product">
+    <div>
+      <div class="card-top">
+        <span class="badge">Product</span>
+        <span class="meta">06 · Filtering</span>
+      </div>
+      <h2>Instant Faceted Views</h2>
+      <p>Let visitors narrow large collections immediately without full page reloads or jarring layout shifts.</p>
+    </div>
+    <div class="card-footer">
+      <span>Instant state</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
+
+  <article class="card" data-category="design">
+    <div>
+      <div class="card-top">
+        <span class="badge">Design</span>
+        <span class="meta">07 · Micro-UX</span>
+      </div>
+      <h2>Tactile Hover Feedback</h2>
+      <p>Gentle elevation, border illumination, and pointer-tracked glow reward exploration without distracting.</p>
+    </div>
+    <div class="card-footer">
+      <span>Cubic-bezier</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
+
+  <article class="card" data-category="engineering">
+    <div>
+      <div class="card-top">
+        <span class="badge">Engineering</span>
+        <span class="meta">08 · Accessibility</span>
+      </div>
+      <h2>Reduced Motion Support</h2>
+      <p>Respect prefers-reduced-motion so users who prefer static interfaces get immediate clarity.</p>
+    </div>
+    <div class="card-footer">
+      <span>Inclusive UX</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
+
+  <article class="card" data-category="product">
+    <div>
+      <div class="card-top">
+        <span class="badge">Product</span>
+        <span class="meta">09 · Architecture</span>
+      </div>
+      <h2>Modular Card Anatomy</h2>
+      <p>Consistent header tags, concise copy, and clear footer actions keep scanning effortless at scale.</p>
+    </div>
+    <div class="card-footer">
+      <span>Reusable pattern</span>
+      <a class="action-link" href="#details">Explore
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M13 5l7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </article>
+
+</section>
+</main>
+
+<script>
+const cards = Array.from(document.querySelectorAll('.card'));
+const filterButtons = document.querySelectorAll('.filter-btn');
+
+// Scroll animation
+const observer = new IntersectionObserver(
+  (entries) => {
+    let visibleIndex = 0;
+
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.setProperty(
+          '--delay',
+          `${visibleIndex * 70}ms`
+        );
+
+        entry.target.classList.add('is-visible');
+        visibleIndex++;
+
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+cards.forEach((card) => observer.observe(card));
+
+// Mouse spotlight effect
+cards.forEach((card) => {
+  card.addEventListener('pointermove', (e) => {
+    const rect = card.getBoundingClientRect();
+
+    card.style.setProperty(
+      '--mouse-x',
+      `${e.clientX - rect.left}px`
     );
 
-    cards.forEach((card) => observer.observe(card));
+    card.style.setProperty(
+      '--mouse-y',
+      `${e.clientY - rect.top}px`
+    );
+  });
+});
 
-    // Pointer-tracked spotlight effect
+// Category filtering
+filterButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+
+    filterButtons.forEach((b) =>
+      b.classList.remove('active')
+    );
+
+    btn.classList.add('active');
+
+    const filter = btn.dataset.filter;
+    let matchIndex = 0;
+
     cards.forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-      });
+
+      const matches =
+        filter === 'all' ||
+        card.dataset.category === filter;
+
+      card.classList.toggle('is-hidden', !matches);
+
+      if (matches) {
+        card.classList.remove('is-visible');
+
+        card.style.setProperty(
+          '--delay',
+          `${matchIndex * 55}ms`
+        );
+
+        void card.offsetWidth;
+
+        card.classList.add('is-visible');
+        matchIndex++;
+      }
     });
+  });
+});
+</script>
 
-    // Category filter with re-staggered reveal
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.dataset.filter;
-        let matchIndex = 0;
-
-        cards.forEach((card) => {
-          const matches = filter === 'all' || card.dataset.category === filter;
-          card.classList.toggle('is-hidden', !matches);
-
-          if (matches) {
-            card.classList.remove('is-visible');
-            card.style.setProperty('--delay', `${matchIndex * 55}ms`);
-            void card.offsetWidth; // trigger reflow for smooth re-animation
-            card.classList.add('is-visible');
-            matchIndex++;
-          }
-        });
-      });
-    });
-  </script>
 </body>
 </html>
